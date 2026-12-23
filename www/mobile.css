@@ -1,0 +1,14 @@
+@media(max-width:700px){
+  body{display:block}
+  .sidebar{position:sticky;top:0;z-index:40;width:100%;height:auto;padding:8px}
+  .brand,.sidefoot{display:none}
+  .sidebar nav{margin:0;grid-template-columns:repeat(4,1fr)}
+  .sidebar nav button{text-align:center;padding:8px 2px;font-size:11px}
+  main{padding:12px 10px 80px}
+  header p,.pill{display:none}
+  .formgrid,.formgrid.g4,.minigrid{grid-template-columns:1fr}
+  .panelhead{flex-wrap:wrap}
+  .accgrid{grid-template-columns:1fr}
+  .sale{grid-template-columns:auto auto 1fr}
+  .logdock{left:8px;right:8px;bottom:8px;width:auto}
+}

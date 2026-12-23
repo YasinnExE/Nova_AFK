@@ -1,0 +1,1 @@
+{ "appId": "com.nova.afk", "appName": "NOVA AFK", "webDir": "www", "plugins": { "Nodejs": { "nodeDir": "nodejs" } } }

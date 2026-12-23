@@ -1,0 +1,1 @@
+{ "name": "nova-node", "version": "1.0.0", "main": "index.js", "dependencies": { "mineflayer": "^4.33.0" } }

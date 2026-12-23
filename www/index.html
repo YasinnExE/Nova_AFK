@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOVA AFK Client</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand"><b>NOVA</b><small>AFK CLIENT</small></div>
+  <nav>
+    <button class="active" data-view="accounts">▦ Hesaplar</button>
+    <button data-view="auto">⌁ Otomasyon</button>
+    <button data-view="chat">✉ Sohbet</button>
+    <button data-view="farmlog">₺ Çiftçi Kayıt</button>
+  </nav>
+  <div class="sidefoot">PRIVATE SERVER EDITION<br><span>v0.3.0 · Minecraft Java 1.21.4</span></div>
+</aside>
+
+<main id="top">
+  <header>
+    <div><h1>Kontrol Paneli</h1><p>Sunucusuz değil, oyun penceresiz AFK yönetimi.</p></div>
+    <div class="pill"><i></i> NOVA hazır</div>
+  </header>
+
+  <section class="stats">
+    <article><small>BAĞLI HESAPLAR</small><strong id="count">0 <em>/ 5</em></strong></article>
+    <article><small>ÇİFTÇİ</small><strong id="s-farmer">Kapalı</strong></article>
+    <article><small>ANTİ-AFK</small><strong id="s-afk">Açık</strong></article>
+    <article><small>OTOMATİK YEMEK</small><strong id="s-eat">Açık</strong></article>
+  </section>
+
+  <!-- ===== HESAPLAR ===== -->
+  <div class="view active" id="view-accounts">
+    <section class="panel">
+      <div class="panelhead">
+        <div><h2>Hesabı kaydet ve bağlan</h2><p>Bir kez kaydet; sonra aşağıdaki kartta tek tıkla bağlan. Şifre bu bilgisayarda şifrelenerek saklanır.</p></div>
+        <button class="primary" id="add">+ Kaydet ve bağlan</button>
+      </div>
+      <div class="formgrid g4">
+        <label>Sunucu adresi<input id="host" placeholder="localhost veya sunucu IP"></label>
+        <label>Port<input id="port" value="25565"></label>
+        <label>Oyuncu adı<input id="username" placeholder="Bot oyuncu adı"></label>
+        <label>Şifre (sadece şifre yaz)<input id="password" type="password" placeholder="Sadece şifre (/login otomatik yazılır)"></label>
+        <label>Hesap no
+          <select id="account">
+            <option value="1">Hesap 1</option><option value="2">Hesap 2</option><option value="3">Hesap 3</option>
+            <option value="4">Hesap 4</option><option value="5">Hesap 5</option>
+          </select>
+        </label>
+        <label>Giriş sonrası komut 1<input id="afterLogin" placeholder="Örn. /skyblock"></label>
+        <label>Giriş sonrası komut 2<input id="afterLogin2" placeholder="Örn. /warp afk"></label>
+        <label>2. komut gecikmesi (sn)<input id="afterLogin2Delay" type="number" min="1" value="5"></label>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panelhead">
+        <div><h2 id="accTitle">Hesaplarınız (0 / 5)</h2><p>Kayıtlı hesaplar burada durur. <b>Bağlan</b>'a basman yeterli.</p></div>
+        <div class="tools">
+          <span class="mini">Açılışta otomatik bağlan</span>
+          <label class="switch sm"><input type="checkbox" id="autostart"><span></span></label>
+          <button class="ghost small" id="connectAll">Tümünü bağla</button>
+        </div>
+      </div>
+      <div id="accounts" class="accgrid"></div>
+      <div id="empty" class="empty">Henüz kayıtlı hesap yok. Yukarıdan bilgileri girip <b>Kaydet ve bağlan</b>'a bas.</div>
+    </section>
+  </div>
+
+  <!-- ===== OTOMASYON ===== -->
+  <div class="view" id="view-auto">
+    <div class="autogrid">
+      <article class="tile">
+        <div class="tile-head">
+          <div class="tile-ico">🛡</div>
+          <div class="tile-t"><b>Anti-AFK</b><small>Zıplama, eğilme, bakış ve minik adımlarla AFK atılmayı önler.</small></div>
+          <label class="switch sm"><input type="checkbox" id="antiafk" checked><span></span></label>
+        </div>
+      </article>
+      <article class="tile">
+        <div class="tile-head">
+          <div class="tile-ico">🍖</div>
+          <div class="tile-t"><b>Otomatik Yemek</b><small>Açlık düşünce uygun yemeği yer; çürük et, zehirli yiyecek ve altın elmayı atlar.</small></div>
+          <label class="switch sm"><input type="checkbox" id="autoeat" checked><span></span></label>
+        </div>
+      </article>
+      <article class="tile">
+        <div class="tile-head">
+          <div class="tile-ico">🔄</div>
+          <div class="tile-t"><b>Otomatik Yeniden Bağlan</b><small>Disconnect, çökme veya atılma olursa hesabı kendiliğinden tekrar bağlar.</small></div>
+          <label class="switch sm"><input type="checkbox" id="autoreconnect" checked><span></span></label>
+        </div>
+        <div class="minigrid" style="grid-template-columns:1fr">
+          <label>İlk bekleme (sn)<input id="reconnectDelay" type="number" min="2" value="5"></label>
+        </div>
+      </article>
+    </div>
+
+    <article class="tile wide">
+      <div class="tile-head">
+        <div class="tile-ico">⛏</div>
+        <div class="tile-t"><b>Çiftçi otomasyonu</b><small>Komut → sandık → altın külçesi → menüyü kapat → sağ/sol hareket.</small></div>
+        <label class="switch sm"><input type="checkbox" id="farmer"><span></span></label>
+      </div>
+      <div class="minigrid">
+        <label>Komut<input id="command" value="/çiftçi"></label>
+        <label>Tekrar (dk)<input id="interval" type="number" min="1" value="10"></label>
+        <label>Sandık slotu<input id="chest" type="number" min="0" value="10"></label>
+        <label>Altın slotu<input id="gold" type="number" min="0" value="53"></label>
+        <button class="primary small" id="save">Kaydet</button>
+      </div>
+      <p class="hint">Slot numaraları menüdeki gerçek indekslerdir (soldan sağa, yukarıdan aşağıya, 0'dan başlar). Örn. 2. satır 2. sütun = 10.</p>
+    </article>
+  </div>
+
+  <!-- ===== SOHBET ===== -->
+  <div class="view" id="view-chat">
+    <section class="panel">
+      <div class="panelhead">
+        <div><h2>Sohbet</h2><p>Seçili hesapla sohbete mesaj veya komut gönder.</p></div>
+      </div>
+      <div class="chatrow">
+        <select id="chatAccount">
+          <option value="1">Hesap 1</option><option value="2">Hesap 2</option><option value="3">Hesap 3</option>
+          <option value="4">Hesap 4</option><option value="5">Hesap 5</option>
+        </select>
+        <input id="chatInput" placeholder="Mesaj veya /komut">
+        <button class="primary" id="chatSend">Gönder</button>
+      </div>
+      <div class="quick">
+        <span class="mini">Hızlı komut:</span>
+        <button class="chip" data-cmd="/msg YasinExE [inv]">📦 /msg YasinExE [inv]</button>
+      </div>
+      <div class="feedhead">
+        <span><i class="live"></i> Canlı oyun sohbeti</span>
+        <button class="ghost small" id="clearChat">Temizle</button>
+      </div>
+      <div id="chatfeed" class="chatfeed"></div>
+    </section>
+  </div>
+
+  <!-- ===== ÇİFTÇİ KAYIT ===== -->
+  <div class="view" id="view-farmlog">
+    <section class="stats">
+      <article><small>BUGÜN KAZANÇ</small><strong id="fl-today">0 ₺</strong><span class="sub" id="fl-today-sub">—</span></article>
+      <article><small>OTURUM (NOVA AÇILALI BERİ)</small><strong id="fl-session">0 ₺</strong><span class="sub" id="fl-session-sub">—</span></article>
+      <article><small>SAATLİK ORTALAMA (OTURUM)</small><strong id="fl-rate">0 ₺</strong><span class="sub" id="fl-rate-sub">—</span></article>
+      <article><small>TÜM ZAMANLAR</small><strong id="fl-total">0 ₺</strong><span class="sub" id="fl-total-sub">—</span></article>
+    </section>
+    <section class="panel">
+      <div class="panelhead">
+        <div><h2>Çiftçi satış kaydı</h2><p>Sohbete düşen “ürün satıldı” mesajları otomatik kaydedilir. Kayıtlar kapatıp açsan da silinmez. Kısaltmalı tutarlar (4.6K gibi) yuvarlak okunur.</p></div>
+        <button class="ghost small" id="flClear">Kayıtları sıfırla</button>
+      </div>
+      <div class="flbyacc" id="flByAcc"></div>
+      <div id="flList" class="fllist"></div>
+      <div id="flEmpty" class="empty">Henüz satış kaydı yok. Çiftçi çalışıp “ürün satıldı” mesajı gelince burada görünecek.</div>
+    </section>
+  </div>
+
+  <footer>© NOVA AFK CLIENT · Yalnızca yönettiğin veya izinli olduğun sunucularda kullan.</footer>
+</main>
+
+<!-- Sabit küçük konsol -->
+<aside class="logdock" id="logdock">
+  <div class="dockhead" id="dockhead">
+    <i class="live"></i><b>KONSOL</b><span class="last" id="lastlog">Hazır.</span>
+    <button class="ghost small" id="clear" title="Kayıtları temizle">Temizle</button>
+    <button class="ghost small" id="dockToggle" title="Küçült / büyüt">▾</button>
+  </div>
+  <div id="logs" class="logs"></div>
+</aside>
+
+<!-- Hesap düzenleme penceresi -->
+<div class="modal" id="editModal" hidden>
+  <div class="modalbox" style="overflow:auto">
+    <div class="panelhead">
+      <div><h2>Hesabı düzenle</h2><p>Bağlı hesapta değişiklik için bağlantıyı kesip yeniden bağlan.</p></div>
+      <button class="ghost small" id="e-close">✕ Kapat</button>
+    </div>
+    <div class="formgrid" style="grid-template-columns:1fr">
+      <label>Sunucu adresi<input id="e-host"></label>
+      <label>Port<input id="e-port"></label>
+      <label>Oyuncu adı<input id="e-username"></label>
+      <label>Yeni şifre (boş bırakırsan değişmez)<input id="e-password" type="password"></label>
+      <label>Giriş sonrası komut 1<input id="e-afterLogin"></label>
+      <label>Giriş sonrası komut 2<input id="e-afterLogin2"></label>
+      <label>2. komut gecikmesi (sn)<input id="e-afterLogin2Delay" type="number" min="1"></label>
+      <button class="primary" id="e-save">Kaydet</button>
+    </div>
+    <p id="e-error" style="color:var(--red)"></p>
+  </div>
+</div>
+
+<!-- Envanter penceresi -->
+<div class="modal" id="invModal" hidden>
+  <div class="modalbox">
+    <div class="panelhead">
+      <div><h2 id="invTitle">Envanter</h2><p id="invSub">—</p></div>
+      <div class="tools">
+        <button class="ghost small" id="invRefresh">↻ Yenile</button>
+        <button class="ghost small" id="invClose">✕ Kapat</button>
+      </div>
+    </div>
+    <input id="invSearch" placeholder="Eşya ara…">
+    <div id="invList" class="invlist"></div>
+  </div>
+</div>
+
+<script src="mobile.js"></script>
+<script src="renderer.js"></script>
+</body>
+</html>
